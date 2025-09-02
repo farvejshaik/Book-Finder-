@@ -174,6 +174,9 @@ function App() {
         <small>
           Data from Open Library. Covers © their respective owners.
         </small>
+        <small className="footer-credit">
+          Made by FarvejShaik
+        </small>
       </footer>
       
       {selectedBook && (

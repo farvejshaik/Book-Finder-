@@ -829,6 +829,15 @@ input:not(:checked) + .slider .slider-icon {
   backdrop-filter: blur(10px);
   width: 100%;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-credit {
+  color: var(--accent);
+  font-weight: 600;
+  opacity: 0.9;
 }
 
 @media (max-width: 768px) {
