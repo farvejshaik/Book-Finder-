@@ -1,7 +1,7 @@
 import React from 'react';
 import BookCard from './BookCard';
 
-const BookList = ({ books }) => {
+const BookList = ({ books, onCardClick }) => {
   if (!books || books.length === 0) {
     return (
       <div className="empty-state">
@@ -15,7 +15,7 @@ const BookList = ({ books }) => {
   return (
     <div className="grid">
       {books.map((book, index) => (
-        <BookCard key={book.key || index} book={book} />
+        <BookCard key={book.key || index} book={book} onCardClick={onCardClick} />
       ))}
     </div>
   );

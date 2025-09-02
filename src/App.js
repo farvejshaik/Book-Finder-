@@ -3,6 +3,7 @@ import './App.css';
 import SearchBar from './components/SearchBar';
 import BookList from './components/BookList';
 import ThemeToggle from './components/ThemeToggle';
+import BookModal from './components/BookModal';
 
 // Helper to build Open Library cover URL
 const getCoverUrl = (doc) => {
@@ -23,6 +24,7 @@ function App() {
   const [error, setError] = useState('');
   const [totalFound, setTotalFound] = useState(0);
   const [hasSearched, setHasSearched] = useState(false);
+  const [selectedBook, setSelectedBook] = useState(null);
 
   const canSearch = useMemo(() => {
     return query.title.trim() || query.author.trim() || query.subject.trim();
@@ -143,7 +145,7 @@ function App() {
           </div>
         )}
 
-        {!isLoading && hasSearched && <BookList books={results} />}
+        {!isLoading && hasSearched && <BookList books={results} onCardClick={setSelectedBook} />}
 
         {hasSearched && !isLoading && results.length > 0 && (
           <div className="pager">
@@ -173,6 +175,13 @@ function App() {
           Data from Open Library. Covers © their respective owners.
         </small>
       </footer>
+      
+      {selectedBook && (
+        <BookModal 
+          book={selectedBook} 
+          onClose={() => setSelectedBook(null)} 
+        />
+      )}
     </div>
   );
 }

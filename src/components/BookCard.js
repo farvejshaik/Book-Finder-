@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const BookCard = ({ book }) => {
+const BookCard = ({ book, onCardClick }) => {
   const [imageError, setImageError] = useState(false);
   const [imageLoading, setImageLoading] = useState(true);
 
@@ -13,10 +13,16 @@ const BookCard = ({ book }) => {
     setImageLoading(false);
   };
 
+  const handleCardClick = (e) => {
+    // Don't open modal if clicking on a link
+    if (e.target.tagName === 'A') return;
+    if (onCardClick) onCardClick(book);
+  };
+
   const openLibraryUrl = book.key ? `https://openlibrary.org${book.key}` : null;
 
   return (
-    <div className="card">
+    <div className="card" onClick={handleCardClick}>
       {book.cover && !imageError ? (
         <img
           src={book.cover}
