@@ -1,4 +1,4 @@
-# Book Finder 📚
+# Book Finder
 
 A modern web application that helps college students like Alex search for books using the Open Library API. Built with React and featuring a clean, responsive design.
 
@@ -158,4 +158,4 @@ This project is licensed under the MIT License.
 
 ---
 
-*Built with ❤️ for Alex and students everywhere who love books.*
+
